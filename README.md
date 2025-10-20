@@ -179,8 +179,9 @@ codex-demo-pg/
 To set up the Reddit MCP used in Section 12:
 
 1. Follow instructions at: https://github.com/Hawstein/mcp-server-reddit
-2. Configure in `~/.codex/mcp-config.json` (or equivalent for your Codex version)
-3. Restart Codex CLI
+2. Use the example config at `.codex/mcp-config.example.json` (fills in env vars) or run `scripts/setup_mcp_reddit.sh` to place `~/.codex/mcp-config.json` if absent
+3. Fill in Reddit API credentials, then restart Codex CLI
+4. See `docs/mcp-setup-reddit.md` for details and troubleshooting
 
 ## Resources
 

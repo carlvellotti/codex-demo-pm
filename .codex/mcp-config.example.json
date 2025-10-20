@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "reddit": {
+      "command": "npx",
+      "args": ["-y", "github:Hawstein/mcp-server-reddit"],
+      "env": {
+        "REDDIT_CLIENT_ID": "your-client-id",
+        "REDDIT_CLIENT_SECRET": "your-client-secret",
+        "REDDIT_USERNAME": "your-username",
+        "REDDIT_PASSWORD": "your-password",
+        "REDDIT_USER_AGENT": "codex-cli-demo/0.1 by your-username"
+      }
+    }
+  }
+}

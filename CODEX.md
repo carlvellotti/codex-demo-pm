@@ -383,6 +383,615 @@ echo "Get transcript and summarize: VIDEO_URL_3" | codex --yolo --non-interactiv
 
 ---
 
+## Section 13: Design Systems & AI Prototyping
+
+### Talking Points
+- AI agents need design system context to generate good UI
+- Just a markdown file isn't enough - need proper tooling
+- 2025 best practice: Storybook + Design Tokens + Component Libraries
+- We'll demonstrate with a real project (TikTok recipe bot)
+
+### 13a: Understanding Design Systems
+
+### Talking Points
+- **Design Tokens** = Variables for design decisions (colors, spacing, fonts)
+- **Component Library** = Reusable UI components (buttons, cards, badges)
+- **Storybook** = Living documentation of your components
+- **Component Registry** = Structured spec AI can parse (shadcn/v0 pattern)
+
+### Example Design Tokens
+```json
+{
+  "color": {
+    "primary": "#0066FF",
+    "macro": {
+      "protein": "#4A90E2",
+      "carbs": "#F5A623",
+      "fat": "#7ED321"
+    }
+  },
+  "space": {
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px"
+  }
+}
+```
+
+### 13b: Component Libraries You Can Use
+
+### Talking Points
+- **shadcn/ui** - Copy-paste components, highly customizable
+- **Radix UI** - Unstyled primitives (accessibility built-in)
+- **Headless UI** - Tailwind's unstyled components
+- These aren't traditional libraries - you copy code into your project
+- AI can reference these patterns when generating new components
+
+### Commands
+```bash
+# Initialize shadcn in your project
+npx shadcn@latest init
+
+# Browse available components
+"Open https://ui.shadcn.com and show me what components are available"
+
+# Install shadcn components
+npx shadcn@latest add card badge tooltip
+
+# Example: Adding tooltip to existing project
+npx shadcn@latest add tooltip
+# This copies the component code to components/ui/tooltip.tsx
+# Now you can import and use it in your components
+
+# See what was added
+ls components/ui/
+```
+
+### 13b-2: Building Design Systems Incrementally
+
+### Talking Points
+- **Modern approach:** Don't build design system upfront
+- Start with shadcn as foundation, evolve as you build
+- Install components only when you need them
+- Add to Storybook as you use them in your project
+
+### Create Design Rules File
+```bash
+"Create a file called DESIGN_RULES.md with the following content:
+
+# Design System Rules
+
+## Component Sources (in priority order)
+1. ONLY use shadcn/ui components
+2. If shadcn doesn't have it, use Radix UI primitives
+3. Custom components must follow shadcn patterns
+
+## Installation Process
+Before using any component:
+1. Check if it exists in components/ui/
+2. If not, run: npx shadcn@latest add [component]
+3. Use it in your feature
+4. Add Storybook story documenting your usage
+
+## Storybook Documentation
+- Document components as you use them
+- Show real usage patterns from your project
+- Include variants you actually need
+"
+```
+
+### Workflow Example
+```bash
+# Tell AI to follow the rules
+"Follow all rules in DESIGN_RULES.md when building features.
+
+Build a RecipeCard component that displays nutrition info:
+1. Check what shadcn components exist
+2. Install needed components (card, badge, tooltip)
+3. Build RecipeCard using those components
+4. Generate Storybook story showing the component in use"
+
+# AI will:
+# - Check components/ui/ for existing components
+# - Install: npx shadcn@latest add card badge tooltip
+# - Build RecipeCard.tsx using those components
+# - Create RecipeCard.stories.tsx documenting usage
+```
+
+### Auto-Generate Storybook Stories
+```bash
+# After building components, auto-generate stories
+"Scan app/components/RecipeCard.tsx and auto-generate a Storybook story that:
+1. Shows all props and variants
+2. Includes realistic recipe data
+3. Documents how tooltip is used for nutrition info"
+
+# Or use automation tool
+npx auto-generate-stories app/components/RecipeCard.tsx
+```
+
+### Talking Points
+- Storybook grows **organically** as you build
+- Documents your **actual usage**, not theoretical possibilities
+- Over time: catalog of which shadcn components you use + how you customize them
+- AI references this growing library when building new features
+
+### 13c: Setting Up Storybook
+
+### Talking Points
+- Storybook catalogs your components
+- AI can browse Storybook to see what exists
+- Shows all variants, states, props
+- Can auto-generate stories from existing components
+
+### Commands
+```bash
+# For a Next.js/React project
+"Please set up Storybook for this Next.js project with:
+1. Install and configure Storybook for Next.js/React/TypeScript
+2. Scan app/components/ and auto-generate stories for existing components
+3. Configure Tailwind support
+4. Add Storybook AI addon for component documentation
+5. Add accessibility addon (a11y)
+
+Show me the Storybook URL when done."
+
+# Start Storybook
+npm run storybook
+# Opens at http://localhost:6006
+```
+
+### 13d: Design Tokens in Practice
+
+### Talking Points
+- Tokens ensure consistency
+- AI uses tokens instead of hardcoding values
+- Change one token, update entire app
+- Can export from Figma using Style Dictionary
+
+### Commands
+```bash
+"Create a design tokens file at styles/tokens.json with:
+- Color palette for recipe cards
+- Spacing scale
+- Typography scale
+- Macro nutrition colors (protein/carbs/fat)
+
+Then show me how to use these tokens in Tailwind config."
+```
+
+### 13e: Figma to Code (Advanced)
+
+### Talking Points
+- **Figma MCP** - New in 2025, AI can read Figma designs directly
+- Can extract design specs, spacing, colors automatically
+- Generates components matching your Figma designs
+- Requires Figma Dev Mode + MCP setup
+
+### Commands
+```bash
+# With Figma MCP configured
+"Using the Figma MCP, read the Badge component design from the shadcn/ui Figma file:
+https://www.figma.com/community/file/1203061493325953101
+
+Generate a React component that:
+1. Matches the Figma design exactly
+2. Uses our design tokens from styles/tokens.json
+3. Includes TypeScript props
+4. Add Storybook story showing all states"
+
+# Alternative: Use existing shadcn component as starting point
+"I want to customize the shadcn tooltip component for recipe nutrition info.
+Reference the existing tooltip at components/ui/tooltip.tsx
+and create a NutritionTooltip variant that shows macro breakdowns."
+```
+
+### 13f: The Design System Workflow
+
+### Talking Points
+**Traditional Way:**
+1. Designer creates in Figma
+2. Developer manually codes component
+3. Developer writes Storybook story
+4. Repeat for every component
+
+**AI-Assisted Way (2025):**
+1. Designer creates in Figma
+2. Export design tokens automatically
+3. AI generates component from Figma + tokens
+4. Auto-generate Storybook story
+5. Review and approve
+
+**How AI Uses Your Design System:**
+- Reads Storybook to see existing components
+- Uses design tokens for styling
+- Matches patterns from component registry
+- Generates new components that fit your system
+
+### 13g: Managing the Design System
+
+### Talking Points
+**When you need a NEW component:**
+1. Design it (Figma or manually)
+2. Build it using design tokens + existing patterns
+3. Add Storybook story
+4. Now AI can reference it
+
+**When AI needs something:**
+- Check Storybook - does it exist?
+- If yes: reuse it
+- If no: create it (AI-assisted or manual), add to Storybook
+
+**The loop:**
+- Storybook = source of truth
+- Design tokens = styling rules
+- AI references both when generating code
+- System grows over time
+
+### 13h: Example - Adding Macro Feature with Design System
+
+### Talking Points
+- Real example: Adding nutrition macros to recipe PDFs
+- Shows full design system workflow
+- AI generates components matching existing patterns
+
+### Commands
+```bash
+"I want to add macro nutrition info (protein/carbs/fat) to my recipe display.
+
+Please:
+1. Check Storybook for existing nutrition-related components
+2. Use design tokens from styles/tokens.json for macro colors
+3. Generate a MacroNutritionBadge component that:
+   - Takes protein, carbs, fat as props
+   - Uses token colors (color.macro.protein, etc.)
+   - Matches our existing component patterns
+   - Is accessible (WCAG AA)
+4. Create Storybook story showing all states
+5. Add to component registry
+
+Reference existing components in Storybook to match our design system."
+```
+
+### 13i: Visual Regression Testing (Advanced)
+
+### Talking Points
+- **Chromatic** - Visual testing for Storybook components
+- **Percy** - Visual testing for full pages/PDFs
+- AI generates component → tests catch visual regressions
+- Prevents AI from breaking existing designs
+
+### Commands
+```bash
+# Set up Chromatic
+npx chromatic --project-token=<your-token>
+
+# Set up Percy
+npm install --save-dev @percy/cli @percy/storybook
+npx percy storybook http://localhost:6006
+
+# Now when AI changes components, visual tests catch regressions
+```
+
+### Talking Points
+- Visual regression tests = screenshots of components
+- Any AI change is compared to baseline
+- Shows before/after diff
+- Prevents design system drift
+
+---
+
+## Section 14: Test-Driven Development (TDD) with AI Agents
+
+### Talking Points
+- **The Context:** We're building a TikTok recipe bot that extracts recipes from videos
+- **The Feature:** Add macro nutrition (calories, protein, carbs, fat, fiber) to recipe display
+- **The Challenge:** AI can write code, but how do we know it's correct?
+- **The Solution:** TDD = Write tests first, then let AI implement to pass them
+
+### 14a: What is TDD? (Using Our Recipe Bot Example)
+
+### Talking Points
+**Our specific challenge:**
+- User pastes TikTok URL → AI extracts recipe → We need to add nutrition macros
+- Ingredients come in weird formats: "2 cups flour", "salt to taste", "1 lb chicken"
+- We need to call USDA API to get nutrition data for each ingredient
+- Then sum up all the macros and display them on the recipe card
+
+**The TDD Cycle:**
+1. **Red** - Write failing tests first (test the `aggregateMacros` function before it exists)
+2. **Green** - AI writes code to pass tests (implements `aggregateMacros`)
+3. **Refactor** - AI improves code (tests still pass, so we know nothing broke)
+
+**Why this matters for our recipe bot:**
+- Tests catch when AI miscalculates macros (e.g., "2 cups flour" = how many grams?)
+- Tests ensure ingredient parsing works ("2 cups flour" → `{amount: 2, unit: 'cups', name: 'flour'}`)
+- Tests verify API error handling (what if USDA API is down?)
+- AI knows it's done when all tests pass ✅
+
+### 14b: The One-Prompt Approach (Complete Recipe Bot Example)
+
+### Talking Points
+**The setup:**
+- You already have feature requirements: "Add macro nutrition to recipe display"
+- You know the USDA API exists and is free
+- You give AI ONE comprehensive prompt with requirements + testing strategy
+- AI handles Red-Green-Refactor autonomously
+- You just verify the results
+
+**What happens:**
+1. AI writes 23 tests first (lib/nutrition.test.ts, lib/api-client.test.ts, route.test.ts, component tests)
+2. AI runs tests → all fail ❌ (Red phase - expected!)
+3. AI implements the feature → all tests pass ✅ (Green phase)
+4. AI refactors code for quality → tests still pass ✅ (Refactor phase)
+5. You get a working feature in ~10 minutes
+
+### Commands
+
+```bash
+# Navigate to your project
+cd /path/to/tiktok-recipe-bot
+
+# The one prompt you need
+"I need you to implement a macro nutrition feature for recipe display using TDD.
+
+FEATURE REQUIREMENTS:
+- Add macro nutrition (calories, protein, carbs, fat, fiber) to recipe display
+- Integrate with USDA FoodData Central API for nutrition data
+- Create /api/calculate-macros route that takes ingredients array
+- Update RecipeDisplay component to show macro badges
+- Handle errors gracefully (continue without macros if API fails)
+
+TESTING APPROACH:
+Follow the test pyramid:
+- 50% Unit tests (pure functions, calculations)
+- 30% Component tests (UI rendering)
+- 15% Integration tests (API routes)
+- 5% E2E tests (full user flow)
+
+Test these specific things:
+1. Nutrition calculation (aggregating macros from multiple ingredients)
+2. Ingredient parsing (handle '2 cups flour' format)
+3. API client (USDA API calls, retries, error handling)
+4. API route (accepts ingredients, returns macros)
+5. UI component (displays macros when present, hides when missing)
+
+RED PHASE: Write all tests first
+- Unit: lib/nutrition.test.ts, lib/ingredients.test.ts, lib/api-client.test.ts
+- Integration: app/api/calculate-macros/route.test.ts
+- Component: app/components/RecipeDisplay.test.tsx
+- Run tests - they should fail
+
+GREEN PHASE: Implement features to pass tests
+- lib/nutrition.ts (aggregateMacros function)
+- lib/ingredients.ts (parseIngredient function)
+- lib/api-client.ts (fetchNutrition with USDA API)
+- app/api/calculate-macros/route.ts (POST endpoint)
+- Update app/api/extract-recipe/route.ts to call calculate-macros
+- Run tests - they should pass
+
+REFACTOR PHASE: Improve code quality
+- Extract magic numbers to constants
+- Add JSDoc comments
+- Improve error messages
+- Run tests - still passing
+
+Show me the test results after each phase."
+```
+
+### 14c: Alternative - Step-by-Step Prompts
+
+### Talking Points
+**When to use this approach:**
+- You're learning TDD and want to see each phase clearly
+- You want to review tests before AI implements
+- You're working on a complex feature and want checkpoints
+
+**The 3-prompt flow:**
+1. **Prompt 1 (Red):** "Write tests for macro nutrition feature" → Review tests, run them (all fail)
+2. **Prompt 2 (Green):** "Implement feature to pass tests" → Review implementation, run tests (all pass)
+3. **Prompt 3 (Refactor):** "Improve code quality" → Tests still pass, code is cleaner
+
+**For our recipe bot, this lets you:**
+- Review the `aggregateMacros` tests before AI writes the function
+- Verify tests cover edge cases (empty ingredients, missing fiber, API errors)
+- Catch issues early before implementation
+
+### Commands
+
+```bash
+# Prompt 1: Write Tests (Red Phase)
+"Create a comprehensive test suite for a macro nutrition feature.
+
+FEATURE: Add calories, protein, carbs, fat, fiber to recipe display using USDA API.
+
+Write tests for:
+1. lib/nutrition.test.ts - aggregateMacros(responses) function
+   - Test: sums calories from multiple ingredients
+   - Test: handles empty array (returns zeros)
+   - Test: handles missing fiber data
+
+2. lib/ingredients.test.ts - parseIngredient(text) function
+   - Test: parses '2 cups flour' into {amount: 2, unit: 'cups', name: 'flour'}
+   - Test: handles 'salt to taste' (no quantity)
+
+3. lib/api-client.test.ts - fetchNutrition(ingredient) function
+   - Test: calls USDA API correctly
+   - Test: retries on network failure
+   - Test: handles 429 rate limit
+
+4. app/api/calculate-macros/route.test.ts - POST /api/calculate-macros
+   - Test: accepts ingredients array, returns macros
+   - Test: handles missing API key (500 error)
+
+5. app/components/RecipeDisplay.test.tsx
+   - Test: shows macros when present
+   - Test: hides macros when missing
+
+Use Vitest. DO NOT implement functions yet - just write failing tests."
+
+# Run tests to verify Red state
+npm run test
+
+# Prompt 2: Implement Features (Green Phase)
+"Now implement the macro nutrition feature to make all tests pass.
+
+Reference the test files to understand expected behavior.
+
+Implement:
+1. lib/nutrition.ts - aggregateMacros function
+2. lib/ingredients.ts - parseIngredient function
+3. lib/api-client.ts - fetchNutrition with USDA API
+4. app/api/calculate-macros/route.ts - POST endpoint
+5. Update RecipeDisplay component to display macros
+
+Use environment variable USDA_API_KEY.
+Run tests after implementing - they should all pass."
+
+# Verify tests pass
+npm run test
+
+# Prompt 3: Refactor (Refactor Phase)
+"Review the implementation and refactor for code quality.
+
+Improvements:
+- Extract API endpoint URLs to constants
+- Add JSDoc comments to all functions
+- Improve error messages (include helpful context)
+- Extract reusable utilities
+
+Keep all tests passing while refactoring."
+```
+
+### 14d: Verifying the Results (Recipe Bot Demo)
+
+### Talking Points
+**AI says tests pass ✅ - but you should verify:**
+
+**Step 1: Check test output**
+- Look for "23/23 tests passing"
+- Check coverage (should be >80% for critical functions like `aggregateMacros`)
+- Verify edge cases were tested (empty ingredients, missing fiber, API errors)
+
+**Step 2: Visual check in Storybook**
+- See the RecipeDisplay component with macro badges
+- Verify colors match design tokens (protein = blue, carbs = orange, fat = green)
+- Check all states (with macros, without macros, loading, error)
+
+**Step 3: Real-world test**
+- Paste actual TikTok URL: https://www.tiktok.com/@recipes/video/123456789
+- Watch AI extract recipe, fetch nutrition from USDA, calculate macros
+- Verify macros look reasonable (Chicken Alfredo ~600 calories makes sense)
+
+### Commands
+
+```bash
+# Check test coverage
+npm run test -- --coverage
+# Look for: lib/nutrition.ts: 95% coverage ✅
+
+# Start Storybook to see visual component
+npm run storybook
+# Navigate to: Components > RecipeDisplay > WithMacros
+# Verify macro badges appear correctly
+
+# Test in actual browser
+npm run dev
+# Paste TikTok URL, verify macros display correctly
+
+# Check for TypeScript errors
+npm run build
+# Should complete with no errors
+```
+
+### Demo Tip
+**Show before/after:**
+- Before: Recipe card with no macros
+- After: Recipe card with "585 cal | 41g protein | 48g carbs | 25g fat"
+
+### 14e: The Testing Mindset - "What Could Go Wrong?"
+
+### Talking Points
+**When explaining tests to AI, think: "What Could Go Wrong?"**
+
+Let's use our **`aggregateMacros`** function as a concrete example:
+
+**What the function does:**
+- Takes array of nutrition responses from USDA API
+- Sums up all macros (calories, protein, carbs, fat, fiber)
+- Returns total macros for the entire recipe
+
+**Test #1: Happy path**
+```typescript
+// Input: Chicken Alfredo recipe with 3 ingredients
+const ingredients = [
+  { name: "chicken breast", calories: 165, protein_g: 31, carbs: 0, fat: 3.6 },
+  { name: "alfredo sauce", calories: 220, protein_g: 3, carbs: 8, fat: 20 },
+  { name: "fettuccine pasta", calories: 200, protein_g: 7, carbs: 40, fat: 1 }
+];
+
+// Expected output:
+{ calories: 585, protein: 41, carbs: 48, fat: 24.6, fiber: 0 }
+```
+
+**Test #2: Empty recipe (edge case)**
+```typescript
+// What if recipe has no ingredients?
+const ingredients = [];
+// Should return: { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 }
+// NOT crash or return null!
+```
+
+**Test #3: Missing fiber data (real-world API quirk)**
+```typescript
+// USDA API sometimes doesn't include fiber
+const ingredients = [
+  { name: "chicken", calories: 165, protein_g: 31, carbs: 0, fat: 3.6 } // No fiber_g field!
+];
+// Should treat missing fiber as 0, not crash
+```
+
+**Test #4: Invalid data (AI mistake protection)**
+```typescript
+// What if AI passes garbage data?
+const ingredients = [
+  { name: "chicken", calories: "lots", protein_g: null } // Strings/null instead of numbers
+];
+// Should handle gracefully or throw clear error
+```
+
+**Tell AI to test all of these scenarios!**
+
+This is how you protect against AI mistakes - force it to think through edge cases.
+
+### 14f: Benefits of TDD with AI (Recipe Bot Results)
+
+### Talking Points
+**Real results from our recipe bot:**
+
+**Without TDD (what could go wrong):**
+- AI calculates "2 cups flour" as 2 grams instead of 240 grams → macros wildly wrong
+- AI crashes when USDA API returns no fiber data
+- You paste a TikTok URL, macros show "NaN" or crash the app
+- You're scared to refactor `aggregateMacros` because you don't know if it still works
+
+**With TDD (what actually happened):**
+1. ✅ **Tests caught AI's unit conversion bug** - Test failed when "2 cups flour" returned 2 calories instead of 400
+2. ✅ **Tests caught missing fiber handling** - Test failed when fiber was undefined, AI fixed it to default to 0
+3. ✅ **Tests caught API error handling** - Test showed app crashed when USDA returned 429 rate limit, AI added retry logic
+4. ✅ **Confident refactoring** - We switched from API Ninjas to USDA API, all tests still passed → we knew migration worked
+
+**The AI's "finish line":**
+- Without tests: "I implemented the feature!" (but does it work? 🤷)
+- With tests: "All 23 tests passing ✅" (provably works!)
+
+**Why this matters for PMs:**
+- You can ship features faster (tests catch bugs before QA)
+- You can refactor/improve code confidently (tests verify nothing broke)
+- Tests ARE documentation (show exactly how the feature should behave)
+
+---
+
 ## Summary: Codex vs Claude Code for PMs
 
 ### Codex Advantages
