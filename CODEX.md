@@ -7,9 +7,9 @@ This demo script showcases Codex CLI capabilities for product managers, highligh
 ## Section 1: Installation
 
 ### Talking Points
+- Start HERE: https://developers.openai.com/codex/cli/
 - Codex CLI is OpenAI's command-line interface for ChatGPT
 - Available on npm, easy to install globally
-- Works with GPT-4 and GPT-4-Turbo models
 - Different from Claude Code in permission model and agent architecture
 
 ### Commands
@@ -29,24 +29,21 @@ codex
 ## Section 2: Helpful Commands & Models
 
 ### Talking Points
-- Codex has different command structure than Claude Code
-- Supports GPT-4, GPT-4-Turbo, and GPT-3.5-Turbo models
+- Key commands to know: /model, /new, /compact
+- We can already see that the commands in general are more code-related than in Claude Code
 - Can switch models mid-session
 - Permission model is more aggressive (asks for lots of confirmations)
 
 ### Commands
 ```bash
-# View available models
-codex --list-models
+# Switch models mid-session
+/model
 
-# Start with specific model
-codex --model gpt-4-turbo
+# Start a new conversation
+/new
 
-# View help
-codex --help
-
-# Clear conversation history
-codex --clear
+# Compact conversation history
+/compact
 
 # Exit Codex
 exit
@@ -64,18 +61,24 @@ exit
 
 ### Commands
 ```bash
-# Search for interview files
-find . -name "*interview*"
+# 1. Search for interview files to show what interviews we have
+"Tell me what interview files we have in this project"
 
-# Ask Codex to analyze the interviews
-"Please read all three interview files in data/user-interviews/ and tell me:
-1. How many user interviews have we completed?
-2. What sectors were they in?
-3. What are the top 3 common pain points across all interviews?"
+# 2. Analyze the interviews for pain points
+"Please read all three interview files and summarize the top 3 common pain points across all interviews"
 
-# Follow-up question
-"Which sector seems to have the most urgent need for our product improvements?"
+# 3. Create a summary document with customer quotes
+"Create a new document summarizing the top 3 pain points that includes direct customer quotes from the interviews"
 ```
+
+---
+
+## Section 3.1: Visualizing Files in Cursor
+
+### Talking Points
+- Let's open up the directory in Cursor to actually see the files that were created
+- This helps visualize what Codex is doing behind the scenes
+- You can see the interview files and the summary document that was just generated
 
 ---
 
@@ -84,19 +87,23 @@ find . -name "*interview*"
 ### Talking Points
 - Both Claude Code and Codex can search the web for research
 - This is useful for competitive analysis, market research, etc.
-- Let's use it to compare the two tools from a PM perspective
+- Let's run the same search in both tools to see how they perform
 - **KEY DIFFERENCE:** Codex asks for LOTS of permissions (you'll see)
 
 ### Commands
 ```bash
-# Search the web for comparison
+# In Codex: Search the web for comparison
 "Search the web to summarize the differences between Claude Code CLI and Codex CLI specifically for product managers. Focus on: features, pricing, ease of use, and best use cases for PMs."
+
+# (Switch to Claude Code and run the same search to compare)
 ```
 
 ### Talking Points (After Permission Prompts)
 - Notice how many permission prompts Codex shows?
+- This can get really slow if you have to approve every single action
 - This is where `--yolo` mode comes in handy
 - It's similar to Claude Code's `--dangerously-skip-permissions` flag
+- Lets it run without asking for permissions
 - Use with caution! Only in trusted environments
 
 ### Commands
@@ -119,6 +126,8 @@ codex --yolo
 - Codex can view and analyze images, screenshots, diagrams
 - Useful for reviewing mockups, analyzing competitor UIs, etc.
 - Works with common formats: PNG, JPG, PDF
+
+![[Pasted image 20251020113016.png]]
 
 ### Commands
 ```bash
@@ -166,7 +175,7 @@ ls data/meeting-notes/
 "Please read data/meeting-notes/meeting-note-1.md and summarize it according to the template in templates/meeting-notes-summary-template.md. Focus on extracting key decisions, action items, and risks."
 
 # Summarize all three
-"Please summarize all 3 meeting note files in data/meeting-notes/ using the template in templates/meeting-notes-summary-template.md. Create a separate summary for each meeting."
+"/."
 ```
 
 ---
@@ -324,7 +333,7 @@ codex --read-only
    - Each creates a summary
 3. Combine all summaries into one report
 
-Can you write the orchestration script for this?"
+Please complete this entire task end-to-end."
 ```
 
 ### Talking Points
@@ -421,9 +430,9 @@ echo "Get transcript and summarize: VIDEO_URL_3" | codex --yolo --non-interactiv
 ### 13b: Component Libraries You Can Use
 
 ### Talking Points
-- **shadcn/ui** - Copy-paste components, highly customizable
-- **Radix UI** - Unstyled primitives (accessibility built-in)
-- **Headless UI** - Tailwind's unstyled components
+- **[shadcn/ui](https://ui.shadcn.com)** - Copy-paste components, highly customizable
+- **[Radix UI](https://www.radix-ui.com)** - Unstyled primitives (accessibility built-in)
+- **[Headless UI](https://headlessui.com)** - Tailwind's unstyled components
 - These aren't traditional libraries - you copy code into your project
 - AI can reference these patterns when generating new components
 
@@ -682,6 +691,8 @@ npx percy storybook http://localhost:6006
 ---
 
 ## Section 14: Test-Driven Development (TDD) with AI Agents
+
+![[Pasted image 20251020123242.png]]
 
 ### Talking Points
 - **The Context:** We're building a TikTok recipe bot that extracts recipes from videos
